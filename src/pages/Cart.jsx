@@ -23,11 +23,11 @@ const Cart = () => {
                     <div key = {index}>
                         <div className="flex justify-center items-center gap-5 bg-transparent my-2">
                           
-                            <img src = {product.image} />
+                            <img src = {product.image} className="w-20"/>
                            
                             <button 
                                 className="text-orange-400"
-                                disabled = {product.quantity < 1}
+                                disabled = {product.quantity <= 1}
                                 onClick={() => {dispatch(changeQuantity({id : product.id , change: -1 }))}}
                             >-</button>
                            
