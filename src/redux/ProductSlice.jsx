@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-const fetchproduct = createAsyncThunk('proudcts/fetchProusct', 
+export const fetchproduct = createAsyncThunk('proudcts/fetchProusct', 
     () => {
         return fetch('https://fakestoreapi.com/products')
             .then((response) => response.json())

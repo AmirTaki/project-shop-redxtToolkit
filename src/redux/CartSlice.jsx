@@ -6,9 +6,7 @@ const cartSlice =  createSlice({
     reducers : {
         add: (state, action) => {
             const item =  state.find((item) => item.id === action.payload.id) 
-            
             let newProductCart = {...action.payload, quantity: 1}
-            
             item ? item.quantity += 1 : state.push(newProductCart)
         },
 
