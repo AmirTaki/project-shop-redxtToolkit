@@ -3,8 +3,11 @@ import cartSlice from "../redux/Cartslice";
 
 const Cart = () => {
     const cartProudcts =  useSelector((state) => state.catrs)
+    
     const dispatch =  useDispatch()
+    
     const {remove, changeQuantity, clearCart} = cartSlice.actions
+    
     const calculateTotal = () => {
         let total  = 0
         cartProudcts.map((product) => {
@@ -12,11 +15,11 @@ const Cart = () => {
         })
         return total;
     }
-    const list = [1]
+
     return(
         <div className=" flex flex-col justify-around gap-50 ">
             <div>
-                {list.map((product, index) => (
+                {cartProudcts.map((product, index) => (
                     <div key = {index}>
                         <div className="flex justify-center items-center gap-5 bg-transparent my-2">
                           
