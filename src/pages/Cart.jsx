@@ -1,22 +1,52 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import cartSlice from "../redux/Cartslice";
 
 const Cart = () => {
     const cartProudcts =  useSelector((state) => state.catrs)
-    const list = [1,2]
+    const dispatch =  useDispatch()
+    const {remove, changeQuantity, clearCart} = cartSlice.actions
+    const calculateTotal = () => {
+        let total  = 0
+        cartProudcts.map((product) => {
+            total += product.quantity + product.price
+        })
+        return total;
+    }
+    const list = [1]
     return(
         <div className=" flex flex-col justify-around gap-50 ">
             <div>
-                {list.map((product) => (
-                    <div>
+                {list.map((product, index) => (
+                    <div key = {index}>
                         <div className="flex justify-center items-center gap-5 bg-transparent my-2">
+                          
                             <img src = {product.image} />
-                            <button className="text-orange-400">-</button>
-                            <p className="text-white">{product.quantity} 90</p>
-                            <button className="text-blue-500">+</button>
-                            <p className="text-amber-300">{product.title} title</p>
-                            <p className="text-orange-400">{product.price}price</p>
-                            <p className="text-green-500">total price is : 10$</p>
-                            <button className="text-red-500">remove</button>
+                           
+                            <button 
+                                className="text-orange-400"
+                                disabled = {product.quantity < 1}
+                                onClick={() => {dispatch(changeQuantity({id : product.id , change: -1 }))}}
+                            >-</button>
+                           
+                            <p className="text-white">{product.quantity} </p>
+                           
+                            <button 
+                                className="text-blue-500"
+                                onClick={() => {dispatch(changeQuantity({id: product.id, change: 1}))}}
+                            >+</button>
+                           
+                            <p className="text-amber-300">{product.title} </p>
+                           
+                            <p className="text-orange-400">{product.price}$</p>
+                           
+                            <p className="text-green-500">
+                                total price is : {product.price * product.quantity}$
+                            </p>
+                           
+                            <button 
+                                className="text-red-500"
+                                onClick={() => {dispatch(remove({id: product.id}))}}
+                            >remove</button>
                         </div>
                         <hr />
                     </div>
@@ -24,8 +54,13 @@ const Cart = () => {
             
             </div>
             <div className="flex items-center gap-3">
-                <p className="text-amber-50">total price of all products is: 100$</p>
-                <button className="text-red-500" >Clear Cart</button>
+             
+                <p className="text-amber-50">total price of all products is: {calculateTotal()}$</p>
+             
+                <button 
+                    className="text-red-500" 
+                    onClick={() => {dispatch(clearCart())}}
+                >Clear Cart</button>
             </div>
         </div>
     )
